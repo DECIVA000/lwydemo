@@ -1,0 +1,89 @@
+.af-fig {
+  color: #163c42;
+  margin: 1.25rem auto;
+  max-width: 760px;
+  font-size: 1rem;
+  line-height: 1.6;
+  display: grid;
+  gap: .75rem;
+}
+.af-fig svg { display: block; width: 100%; height: auto; margin: 0 auto }
+.af-compare { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem }
+.af-case, .af-method, .af-flow {
+  background: #f2f8f6;
+  border: 1px solid #d6e7e3;
+  border-radius: 1rem;
+}
+.af-case, .af-method { padding: .75rem .25rem; text-align: center }
+.af-case:nth-child(2) { background: #fff5f0; border-color: #f2e3dd }
+.af-case svg { max-width: 196px; margin-bottom: .5rem }
+.af-case strong, .af-method strong { display: block; font-size: 1.1rem; color: #006b62 }
+.af-case:nth-child(2) strong { color: #9a3832 }
+.af-case span, .af-method span { font-size: .95rem; text-wrap: balance }
+.af-flow { align-items: center; gap: .5rem; grid-template-columns: minmax(0, 1fr) }
+.af-flow > svg { max-width: 380px }
+.af-flow figcaption { margin: 0; padding: .25rem 1rem 1rem; text-align: left; font: inherit; color: inherit }
+.af-flow .af-steps { padding: 0; margin: 0; list-style: none; counter-reset: af-step }
+.af-flow .af-steps li {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr);
+  gap: .5rem;
+  counter-increment: af-step;
+  margin: 0;
+  padding: .35rem 0;
+}
+.af-flow .af-steps li::before {
+  content: counter(af-step);
+  display: block;
+  border-radius: 50%;
+  text-align: center;
+  color: #245d59;
+  background: #daede8;
+  font-weight: 700;
+  line-height: 1.6rem;
+  height: 1.6rem;
+}
+.af-flow li[aria-current="step"] { font-weight: 700; color: #005e55 }
+.af-flow li[aria-current="step"]::before { color: white; background: #006b62 }
+.af-controls:not([hidden]) { display: flex; gap: .75rem; margin-top: .85rem; align-items: center }
+.af-play {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  gap: .35rem;
+  min-height: 46px;
+  padding: .45rem .8rem;
+  border: 0;
+  border-radius: .75rem;
+  background: #006b62;
+  color: #fff;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.af-play svg { width: 1.125rem; height: 1.125rem }
+.af-play:hover { background: #12514e }
+.af-play:focus-visible { outline: 3px solid #163c42; outline-offset: 3px }
+.af-time { font-size: .875rem; font-variant-numeric: tabular-nums; color: #33595d; white-space: nowrap }
+.af-progress { height: .4rem; border-radius: .2rem; overflow: hidden; background: #c2dcd5; flex: 1 }
+.af-progress span { display: block; height: 100%; background: #006b62; transform-origin: left; transform: scaleX(0) }
+.af-methods { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)) }
+.af-method svg { max-width: 128px; margin-bottom: .4rem }
+.af-methods, .af-flow { container-type: inline-size }
+@container (max-width: 29rem) {
+  .af-method { display: flex; align-items: center; gap: .75rem; padding: .55rem .8rem; text-align: left; grid-column: 1 / -1 }
+  .af-method svg { margin: 0; width: 33%; max-width: 97px }
+}
+@container (min-width: 37rem) {
+  .af-flow > svg { grid-column: 1; grid-row: 1; align-self: center }
+  .af-flow figcaption { grid-column: 2; grid-row: 1; padding: 1rem 1rem 1rem 0; width: 44cqw }
+}
+@container (max-width: 16rem) {
+  .af-controls { flex-wrap: wrap }
+  .af-progress { display: none }
+}
+@media print {
+  .af-flow .af-controls { display: none }
+}
