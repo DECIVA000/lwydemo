@@ -209,8 +209,18 @@ export function startPortal() {
       pendingTopic = undefined;
     }
   }
-  const field = key => content?.fields?.[key]
-    ?? registry.find(entry => entry.key === key)?.defaultValue ?? '';
+  // Older CMS snapshots used the catheter guide as the whole site's name.
+  // Migrate those exact defaults only, retaining any custom editor copy.
+  const legacyLabels = {
+    'site.brand': '心導管・安心指南',
+    'site.brandNote': '凌旺業醫師 衛教專區',
+    'site.homeLabel': '首頁',
+  };
+  const field = key => {
+    const text = content?.fields?.[key];
+    if (text != null && text !== legacyLabels[key]) return text;
+    return registry.find(entry => entry.key === key)?.defaultValue ?? text ?? '';
+  };
   const element = (tag, text, className) => {
     const node = document.createElement(tag);
     if (text !== undefined) node.textContent = text;
@@ -299,7 +309,7 @@ export function startPortal() {
 
   function render() {
     document.querySelectorAll('[data-key]').forEach(node => { node.textContent = field(node.dataset.key); });
-    document.title = field('site.brand');
+    document.title = '壓力檢查、心導管與住院須知｜' + field('site.brand');
     for (const [dataAttribute, attribute] of [
       ['data-aria-key', 'aria-label'], ['data-alt-key', 'alt'],
       ['data-title-key', 'title'], ['data-content-key', 'content'],

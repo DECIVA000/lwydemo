@@ -2,14 +2,14 @@
   {
     "key": "site.brand",
     "group": "網站介面",
-    "label": "心導管・安心指南",
-    "defaultValue": "心導管・安心指南"
+    "label": "凌旺業醫師",
+    "defaultValue": "凌旺業醫師"
   },
   {
     "key": "site.brandNote",
     "group": "網站介面",
-    "label": "凌旺業醫師 衛教專區",
-    "defaultValue": "凌旺業醫師 衛教專區"
+    "label": "心臟科衛教",
+    "defaultValue": "心臟科衛教"
   },
   {
     "key": "site.title",
@@ -266,8 +266,8 @@
   {
     "key": "site.homeLabel",
     "group": "網站介面",
-    "label": "首頁",
-    "defaultValue": "首頁"
+    "label": "凌旺業醫師網站首頁",
+    "defaultValue": "凌旺業醫師網站首頁"
   },
   {
     "key": "site.mainNavLabel",
