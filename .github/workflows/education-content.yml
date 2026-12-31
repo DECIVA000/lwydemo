@@ -1,0 +1,17 @@
+name: Check published education text
+on:
+  push:
+    branches: [perf/instant-education]
+    paths: ['.github/education/published.mjs', '.github/workflows/education-content.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node .github/education/published.mjs
