@@ -62,6 +62,6 @@ export async function readPublic() {
 if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {
   const start=Date.now();
   const latest=await readPublic();
-  console.log('Public publication validated. Matches the bundled fields:', latest===saved,
+  console.log('::notice::Public publication validated. Matches the bundled fields:', latest===saved,
     'Field count:', Object.keys(latest.fields).length, 'Request time (ms):', Date.now()-start);
 }
